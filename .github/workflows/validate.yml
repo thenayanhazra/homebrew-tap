@@ -1,0 +1,40 @@
+name: Validate Formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check Ruby syntax
+        run: ruby -c Formula/agentlint.rb
+
+      - name: Verify release URLs and SHA-256 digests
+        run: |
+          python3 - <<'PY'
+          import hashlib, re, urllib.request
+
+          text = open("Formula/agentlint.rb").read()
+          version = re.search(r'version\s+"([^"]+)"', text).group(1)
+          pairs = re.findall(r'url\s+"([^"]+)"\s+sha256\s+"([0-9a-f]{64})"', text)
+          assert len(pairs) == 4, f"Expected 4 platform tarballs, found {len(pairs)}"
+
+          for raw_url, expected_sha in pairs:
+              url = raw_url.replace("#{version}", version)
+              print(f"Checking {url} ...")
+              with urllib.request.urlopen(url, timeout=30) as resp:
+                  assert resp.status == 200
+                  digest = hashlib.sha256(resp.read()).hexdigest()
+              assert digest == expected_sha, f"SHA mismatch for {url}: {digest} != {expected_sha}"
+              print(f"  OK ({digest})")
+          PY
