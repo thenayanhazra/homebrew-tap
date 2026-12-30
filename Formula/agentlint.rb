@@ -1,30 +1,30 @@
 class Agentlint < Formula
   desc "Fast static analyser for AI agent instruction files and MCP configs"
   homepage "https://github.com/thenayanhazra/agentlint"
-  version "0.4.0"
+  version "0.4.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "3ed3575dca52b2502b0707c4ba7f4ce28edbbec848144bfded98ac1fd9017420"
+      sha256 "d15a8662dc2be42b78c0d69e38e5ab4c30eedfa500688c466df8213511a791d5"
     end
 
     on_intel do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "c202bfd2dd31a1a97fd8006afde7c3b56425136b2a5d857819a6e9d7021df44d"
+      sha256 "07420e48245c08205ce457c1917f6fdabd61615644d176a8ef7f58d27c5bb386"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "383336ef8958cfcb2808d5ef74c8c9b2153a42a9314290d4dc1024e35cae78d5"
+      sha256 "8174f91c086348d49dd16e18ac36b8e1b4e2ce348e9a0f3f31913c0dd336672d"
     end
 
     on_intel do
       url "https://github.com/thenayanhazra/agentlint/releases/download/v#{version}/agentlint-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7511cbc32fc60b1cb647101bf705c6cf83c2aac90bcb018cac16166afd7339f6"
+      sha256 "922c14818f0f7a22dcc623ae315ee6f0635b4124ab76f1611f0f748a209b6d41"
     end
   end
 
